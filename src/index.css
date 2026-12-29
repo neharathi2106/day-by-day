@@ -1,0 +1,1010 @@
+
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/400-italic.css";
+
+@import "tailwindcss";
+
+/* ==========================================
+   DAY BY DAY
+   One meaningful moment at a time.
+   Designed & developed by Neha Rathi
+========================================== */
+
+@theme {
+
+  /* Brand colours */
+
+  --color-peach: #B77E69;
+  --color-soft-peach: #F3D8CA;
+  --color-cream: #FFF8F1;
+  --color-ivory: #FFFCF8;
+  --color-cocoa: #65483E;
+  --color-peach-dark: #925B48;
+
+  --color-sage: #E1E8D8;
+  --color-sage-dark: #52694D;
+  --color-terracotta: #B77E69;
+  --color-sand: #F5E5D5;
+  --color-muted: #80675E;
+  --color-warm-border: #EBD7CA;
+
+  /* Typography */
+
+  --font-sans: "DM Sans", Arial, sans-serif;
+
+  --font-serif: "Playfair Display",
+    Georgia, serif;
+
+  /* Preserve existing purple utility mappings */
+
+  --color-purple-50: #FFF3EB;
+  --color-purple-100: #F3D8CA;
+  --color-purple-200: #EBC6B6;
+  --color-purple-300: #DDB19F;
+  --color-purple-400: #C9937F;
+  --color-purple-500: #B77E69;
+  --color-purple-600: #925B48;
+  --color-purple-700: #80503F;
+  --color-purple-800: #65483E;
+  --color-purple-900: #4E352D;
+
+}
+
+
+/* ==========================================
+   GLOBAL VARIABLES
+========================================== */
+
+:root {
+
+  font-family: "DM Sans", Arial, sans-serif;
+
+  color: #65483E;
+  background: #FFF8F1;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --primary: #B77E69;
+  --primary-dark: #925B48;
+  --secondary: #F3D8CA;
+
+  --background: #FFF8F1;
+  --surface: #FFFCF8;
+
+  --text-primary: #65483E;
+  --text-secondary: #80675E;
+
+  --border: #EBD7CA;
+
+  --sage: #E1E8D8;
+  --sage-dark: #52694D;
+
+  --heading-font:
+    "Playfair Display", Georgia, serif;
+
+  --body-font:
+    "DM Sans", Arial, sans-serif;
+
+  --shadow-soft:
+    0 4px 24px rgba(101, 72, 62, 0.05);
+
+  --shadow-hover:
+    0 10px 35px rgba(101, 72, 62, 0.09);
+
+}
+
+
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+
+  margin: 0;
+
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--background);
+  color: var(--text-primary);
+
+}
+
+#root {
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+}
+
+
+/* ==========================================
+   TYPOGRAPHY
+========================================== */
+
+h1,
+h2,
+h3,
+h4 {
+
+  letter-spacing: -0.025em;
+
+}
+
+p {
+  line-height: 1.65;
+}
+
+
+/* Editorial headings */
+
+.editorial-heading {
+
+  font-family: var(--heading-font);
+  font-weight: 500;
+
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+
+}
+
+
+/* Elegant italic accent */
+
+.editorial-italic {
+
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-weight: 400;
+
+  color: var(--primary);
+
+}
+
+
+/* Small uppercase section label */
+
+.section-eyebrow {
+
+  font-family: var(--body-font);
+
+  font-size: 0.7rem;
+  font-weight: 600;
+
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  color: var(--primary-dark);
+
+}
+
+
+/* ==========================================
+   BRAND TYPOGRAPHY
+========================================== */
+
+.brand-wordmark {
+
+  font-family: var(--heading-font);
+  font-weight: 600;
+
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+
+  color: var(--text-primary);
+
+}
+
+.brand-accent {
+
+  font-family: var(--heading-font);
+  font-style: italic;
+  font-weight: 400;
+
+  color: var(--primary-dark);
+
+}
+
+.brand-tagline {
+
+  font-family: var(--body-font);
+
+  font-size: 0.75rem;
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  color: var(--text-secondary);
+
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button {
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+
+/* New and existing primary buttons */
+
+.day-button,
+.mivelle-button {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  background: var(--primary-dark);
+  color: var(--surface);
+
+  border: none;
+  border-radius: 14px;
+
+  padding: 12px 22px;
+
+  font-weight: 600;
+
+}
+
+.day-button:not(:disabled):hover,
+.mivelle-button:not(:disabled):hover {
+
+  background: #80503F;
+
+  box-shadow:
+    0 5px 15px rgba(101, 72, 62, 0.12);
+
+}
+
+.day-button:disabled,
+.mivelle-button:disabled {
+
+  opacity: 0.6;
+
+}
+
+
+/* Landing page pill button */
+
+.day-pill-button {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  background: var(--text-primary);
+  color: var(--surface);
+
+  border: 1px solid var(--text-primary);
+  border-radius: 999px;
+
+  padding: 14px 26px;
+
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+
+}
+
+.day-pill-button:hover {
+
+  background: #80503F;
+  transform: translateY(-2px);
+
+  box-shadow: var(--shadow-hover);
+
+}
+
+
+/* Secondary button */
+
+.day-outline-button {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--text-primary);
+
+  padding: 13px 25px;
+
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: background-color 0.25s ease;
+
+}
+
+.day-outline-button:hover {
+
+  background: var(--secondary);
+
+}
+
+
+/* ==========================================
+   FORM FIELDS
+========================================== */
+
+input,
+textarea,
+select {
+
+  color: var(--text-primary);
+  accent-color: var(--primary-dark);
+
+}
+
+input::placeholder,
+textarea::placeholder {
+
+  color: #947C71;
+
+}
+
+.day-input {
+
+  width: 100%;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  padding: 14px 16px;
+
+  font-family: var(--body-font);
+
+  color: var(--text-primary);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+}
+
+.day-input:focus {
+
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px rgba(183, 126, 105, 0.12);
+
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   SOFT CARDS
+   Existing Mivelle classes preserved
+========================================== */
+
+.day-card,
+.mivelle-card {
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 24px;
+
+  box-shadow: var(--shadow-soft);
+
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+
+}
+
+.day-card:hover,
+.mivelle-card:hover {
+
+  box-shadow: var(--shadow-hover);
+
+}
+
+
+/* Editorial feature cards */
+
+.editorial-card {
+
+  position: relative;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: 28px;
+
+  padding: 32px;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+
+}
+
+.editorial-card:hover {
+
+  transform: translateY(-4px);
+
+  box-shadow: var(--shadow-hover);
+
+}
+
+
+/* ==========================================
+   WARM GRADIENTS
+========================================== */
+
+.day-gradient,
+.mivelle-gradient {
+
+  background: linear-gradient(
+    135deg,
+    #F3D8CA 0%,
+    #EBC6B6 50%,
+    #DDB19F 100%
+  );
+
+  color: #65483E;
+
+}
+
+.day-dark-gradient {
+
+  background: linear-gradient(
+    135deg,
+    #65483E 0%,
+    #80503F 100%
+  );
+
+  color: #FFFCF8;
+
+}
+
+.day-sage-gradient {
+
+  background: linear-gradient(
+    135deg,
+    #E1E8D8 0%,
+    #F1F3E9 100%
+  );
+
+  color: #52694D;
+
+}
+
+
+/* ==========================================
+   LANDING PAGE
+========================================== */
+
+.landing-page {
+
+  min-height: 100vh;
+
+  background: #FFF8F1;
+  color: #65483E;
+
+}
+
+.landing-container {
+
+  width: min(100% - 48px, 1280px);
+
+  margin-inline: auto;
+
+}
+
+.landing-section {
+
+  padding-block: 90px;
+
+}
+
+.landing-hero {
+
+  position: relative;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #F3D8CA;
+
+  border: 1px solid #EBD7CA;
+  border-radius: 36px;
+
+}
+
+.hero-wordmark {
+
+  font-family: var(--heading-font);
+
+  font-size: clamp(4rem, 10vw, 10rem);
+
+  font-weight: 500;
+
+  line-height: 0.92;
+  letter-spacing: -0.075em;
+
+  color: #65483E;
+
+}
+
+.hero-wordmark-accent {
+
+  font-family: var(--heading-font);
+
+  font-style: italic;
+  font-weight: 400;
+
+  color: #925B48;
+
+}
+
+
+/* Soft decorative background */
+
+.soft-paper {
+
+  background-color: #FFF8F1;
+
+  background-image: radial-gradient(
+    rgba(183, 126, 105, 0.1) 0.6px,
+    transparent 0.6px
+  );
+
+  background-size: 9px 9px;
+
+}
+
+
+/* Botanical decoration */
+
+.botanical-decoration {
+
+  pointer-events: none;
+  user-select: none;
+
+}
+
+
+/* Handwritten-style underline */
+
+.gentle-underline {
+
+  position: relative;
+
+  display: inline-block;
+
+}
+
+.gentle-underline::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: -7px;
+
+  height: 7px;
+
+  border-bottom: 2px solid #B77E69;
+
+  border-radius: 50%;
+
+  transform: rotate(-1deg);
+
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.day-footer {
+
+  background: #F3D8CA66;
+
+  border-top: 1px solid #EBD7CA;
+
+  color: #65483E;
+
+}
+
+.footer-wordmark {
+
+  font-family: var(--heading-font);
+
+  font-size: 2rem;
+
+  font-weight: 600;
+
+  letter-spacing: -0.05em;
+
+}
+
+.footer-disclaimer {
+
+  max-width: 850px;
+
+  font-size: 0.85rem;
+
+  line-height: 1.8;
+
+  color: #80675E;
+
+}
+
+.footer-credit {
+
+  font-size: 0.9rem;
+
+  color: #65483E;
+
+}
+
+
+/* ==========================================
+   GENTLE ANIMATIONS
+========================================== */
+
+@keyframes gentleFade {
+
+  from {
+
+    opacity: 0;
+    transform: translateY(8px);
+
+  }
+
+  to {
+
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+@keyframes mivelleFloat {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+}
+
+@keyframes mivelleSway {
+
+  0%, 100% {
+    transform: rotate(-2deg);
+  }
+
+  50% {
+    transform: rotate(2deg);
+  }
+
+}
+
+@keyframes mivelleBloom {
+
+  from {
+
+    opacity: 0;
+    transform: scale(0.9);
+
+  }
+
+  to {
+
+    opacity: 1;
+    transform: scale(1);
+
+  }
+
+}
+
+@keyframes mivelleRise {
+
+  from {
+
+    opacity: 0;
+    transform: translateY(12px);
+
+  }
+
+  to {
+
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+@keyframes dayBreathe {
+
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.035);
+  }
+
+}
+
+
+/* Preserve old animation classes */
+
+.gentle-fade {
+
+  animation: gentleFade 0.35s ease-out;
+
+}
+
+.day-float,
+.mivelle-float {
+
+  animation:
+    mivelleFloat 7s ease-in-out infinite;
+
+}
+
+.day-sway,
+.mivelle-sway {
+
+  transform-box: fill-box;
+  transform-origin: bottom center;
+
+  animation:
+    mivelleSway 6s ease-in-out infinite;
+
+}
+
+.day-bloom,
+.mivelle-bloom {
+
+  animation:
+    mivelleBloom 0.7s ease-out both;
+
+}
+
+.day-rise,
+.mivelle-rise {
+
+  animation:
+    mivelleRise 0.45s ease-out both;
+
+}
+
+.day-breathe {
+
+  animation:
+    dayBreathe 6s ease-in-out infinite;
+
+}
+
+
+/* Staggered entrance animations */
+
+.delay-1 {
+  animation-delay: 100ms;
+}
+
+.delay-2 {
+  animation-delay: 200ms;
+}
+
+.delay-3 {
+  animation-delay: 300ms;
+}
+
+.delay-4 {
+  animation-delay: 400ms;
+}
+
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar {
+
+  width: 7px;
+  height: 7px;
+
+}
+
+::-webkit-scrollbar-track {
+
+  background: #FFF8F1;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+  background: #DDB19F;
+
+  border-radius: 20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+  background: #B77E69;
+
+}
+
+::selection {
+
+  background: #F3D8CA;
+  color: #65483E;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+  .landing-container {
+
+    width: calc(100% - 32px);
+
+  }
+
+  .landing-section {
+
+    padding-block: 56px;
+
+  }
+
+  .landing-hero {
+
+    border-radius: 24px;
+
+  }
+
+  .editorial-card {
+
+    padding: 24px;
+
+  }
+
+  .hero-wordmark {
+
+    font-size: clamp(3.5rem, 13vw, 6rem);
+
+  }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+
+    scroll-behavior: auto;
+
+  }
+
+  *,
+  *::before,
+  *::after {
+
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+  }
+
+  .day-float,
+  .day-sway,
+  .day-bloom,
+  .day-rise,
+  .day-breathe,
+  .mivelle-float,
+  .mivelle-sway,
+  .mivelle-bloom,
+  .mivelle-rise,
+  .gentle-fade {
+
+    animation: none !important;
+
+  }
+
+  .editorial-card:hover,
+  .day-pill-button:hover {
+
+    transform: none;
+
+  }
+
+}
+/* Match browser autofill to Day by Day theme */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #65483E;
+  -webkit-box-shadow: 0 0 0 1000px #FFF8F1 inset;
+  caret-color: #65483E;
+}
