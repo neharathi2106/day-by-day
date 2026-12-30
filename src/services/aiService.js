@@ -12,12 +12,135 @@ const API_URL = (
     : '')
 ).replace(/\/+$/, '')
 
+const HEALTH_TIMEOUT = 60000
+const ANALYSIS_TIMEOUT = 120000
+const MAX_HEALTH_ATTEMPTS = 3
+const RETRY_DELAY = 3000
+
+
+// ==========================================
+// DELAY HELPER
+// ==========================================
+
+function delay(ms) {
+  return new Promise(resolve => {
+    setTimeout(resolve, ms)
+  })
+}
+
+
+// ==========================================
+// CHECK AI SERVER HEALTH
+// ==========================================
+
+export async function checkAIHealth() {
+
+  if (!API_URL) {
+    return false
+  }
+
+  const controller = new AbortController()
+
+  const timeout = setTimeout(() => {
+    controller.abort()
+  }, HEALTH_TIMEOUT)
+
+  try {
+
+    const response = await fetch(
+      `${API_URL}/health`,
+      {
+        method: 'GET',
+        cache: 'no-store',
+        signal: controller.signal
+      }
+    )
+
+    if (!response.ok) {
+      return false
+    }
+
+    const result = await response.json()
+
+    return result.status === 'healthy'
+
+  } catch {
+
+    return false
+
+  } finally {
+
+    clearTimeout(timeout)
+
+  }
+
+}
+
+
+// ==========================================
+// WAIT FOR AI SERVER TO WAKE UP
+// ==========================================
+
+export async function waitForAIServer(
+  onStatus = () => {}
+) {
+
+  if (!API_URL) {
+    throw new Error(
+      'AI server configuration is missing.'
+    )
+  }
+
+  for (
+    let attempt = 1;
+    attempt <= MAX_HEALTH_ATTEMPTS;
+    attempt++
+  ) {
+
+    onStatus({
+      stage: 'waking',
+      attempt,
+      maxAttempts: MAX_HEALTH_ATTEMPTS,
+      message:
+        'Your AI companion is getting ready...'
+    })
+
+    const healthy = await checkAIHealth()
+
+    if (healthy) {
+
+      onStatus({
+        stage: 'ready',
+        message: 'Your AI companion is ready.'
+      })
+
+      return true
+
+    }
+
+    if (attempt < MAX_HEALTH_ATTEMPTS) {
+      await delay(RETRY_DELAY)
+    }
+
+  }
+
+  throw new Error(
+    'Your AI companion is temporarily unavailable. ' +
+    'Please wait a moment and try again. ' +
+    'Your saved tasks and reflections are unchanged.'
+  )
+
+}
+
 
 // ==========================================
 // ANALYZE DAILY REFLECTION
 // ==========================================
 
-export async function analyzeDay(planId) {
+export async function analyzeDay(
+  planId,
+  onStatus = () => {}
+) {
 
   if (!API_URL) {
     throw new Error(
@@ -31,6 +154,14 @@ export async function analyzeDay(planId) {
     )
   }
 
+
+  // Wait for Render backend
+
+  await waitForAIServer(onStatus)
+
+
+  // Retrieve current authenticated session
+
   const { data, error } =
     await supabase.auth.getSession()
 
@@ -42,11 +173,21 @@ export async function analyzeDay(planId) {
     throw new Error('Please sign in again.')
   }
 
+
+  // Analysis loading status
+
+  onStatus({
+    stage: 'analyzing',
+    message:
+      'Understanding your day and preparing personalized insights...'
+  })
+
+
   const controller = new AbortController()
 
   const timeout = setTimeout(() => {
     controller.abort()
-  }, 120000)
+  }, ANALYSIS_TIMEOUT)
 
   try {
 
@@ -68,23 +209,65 @@ export async function analyzeDay(planId) {
       }
     )
 
-    let result
 
-    try {
-      result = await response.json()
-    } catch {
+    // Authentication errors
+
+    if (response.status === 401) {
       throw new Error(
-        `AI server returned an unexpected response (${response.status}). Please try again.`
+        'Your session has expired. Please sign in again.'
       )
     }
 
-    if (!response.ok) {
+    if (response.status === 403) {
+      throw new Error(
+        'You do not have permission to access this analysis.'
+      )
+    }
 
-      if (response.status === 401) {
-        throw new Error(
-          'Your session has expired. Please sign in again.'
-        )
+
+    // Rate limiting
+
+    if (response.status === 429) {
+      throw new Error(
+        'Too many analysis requests. Please wait before trying again.'
+      )
+    }
+
+
+    // Hosting availability errors
+
+    if ([502, 503, 504].includes(response.status)) {
+      throw new Error(
+        'The AI server is temporarily unavailable. ' +
+        'Please try again in a moment.'
+      )
+    }
+
+
+    // Parse backend response
+
+    let result
+
+    try {
+
+      result = await response.json()
+
+    } catch (err) {
+
+      if (err.name === 'AbortError') {
+        throw err
       }
+
+      throw new Error(
+        `AI server returned an unexpected response (${response.status}).`
+      )
+
+    }
+
+
+    // Handle remaining API errors
+
+    if (!response.ok) {
 
       throw new Error(
         typeof result?.detail === 'string'
@@ -94,20 +277,34 @@ export async function analyzeDay(planId) {
 
     }
 
+
+    // Successful analysis
+
+    onStatus({
+      stage: 'complete',
+      message: 'Your personalized insights are ready.'
+    })
+
     return result
 
   } catch (err) {
 
     if (err.name === 'AbortError') {
+
       throw new Error(
-        'The AI server is taking longer than expected. Please try again in a moment.'
+        'The AI analysis is taking longer than expected. ' +
+        'Please check your insights before trying again.'
       )
+
     }
 
     if (err instanceof TypeError) {
+
       throw new Error(
-        'Unable to connect to the AI server. Please check your connection and try again.'
+        'Unable to connect to your AI companion. ' +
+        'Please check your connection and try again.'
       )
+
     }
 
     throw err
